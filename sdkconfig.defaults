@@ -1,0 +1,26 @@
+# Sensible defaults for the LilyGo T-Embed (ESP32-S3, N16R8: 16MB flash, 8MB octal PSRAM).
+# Run `idf.py set-target esp32s3` once before the first build; these get baked into sdkconfig.
+
+CONFIG_IDF_TARGET="esp32s3"
+
+# 16 MB flash
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+CONFIG_ESPTOOLPY_FLASHMODE_QIO=y
+CONFIG_ESPTOOLPY_FLASHFREQ_80M=y
+
+# Octal PSRAM (the "R8" part). If your board is a quad-PSRAM variant, switch to
+# CONFIG_SPIRAM_MODE_QUAD=y instead.
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_OCT=y
+CONFIG_SPIRAM_SPEED_80M=y
+CONFIG_SPIRAM_USE_MALLOC=y
+
+# Custom partition table (see partitions.csv)
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+
+# 1 kHz tick makes the input polling / UI feel snappier
+CONFIG_FREERTOS_HZ=1000
+
+# app_main runs the UI loop, give it a little more stack
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=6144

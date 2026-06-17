@@ -1,0 +1,19 @@
+idf_component_register(
+    SRCS
+        "app_main.c"
+        "board.c"
+        "display.c"
+        "input.c"
+        "ui.c"
+        "wifi_scan.c"
+    INCLUDE_DIRS "."
+    REQUIRES
+        driver
+        esp_lcd
+        esp_wifi
+        esp_netif
+        esp_event
+        esp_timer
+        esp_hw_support
+        nvs_flash
+)
